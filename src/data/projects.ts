@@ -22,7 +22,7 @@ export const projects: Project[] = [
     title: "Multi-Vendor POS System",
     category: "products",
     description:
-      "Retail teams can check stock, approve adjustments and issue VAT invoices from the same system.",
+      "A production-focused POS platform with inventory, stock controls, invoice workflows, permissions and operational reporting.",
     overview:
       "A business operations platform designed around day-to-day retail workflows rather than isolated screens. The system connects sales, inventory, permissions and reporting so operational actions remain traceable.",
     challenge:
@@ -52,7 +52,7 @@ export const projects: Project[] = [
     title: "SDK Bazzar Mobile App",
     category: "mobile-apps",
     description:
-      "Several services share one sign-in and navigation system in this React Native app.",
+      "A React Native application combining multiple consumer workflows in one mobile experience.",
     overview:
       "A multi-purpose mobile application where different user journeys share one authentication, navigation and API foundation. The product required reusable mobile patterns rather than one-off screens.",
     challenge:
@@ -82,7 +82,7 @@ export const projects: Project[] = [
     title: "Apparel Complaint System",
     category: "products",
     description:
-      "Store teams can see who owns a complaint, what changed and when the issue was resolved.",
+      "A workflow application for tracking complaints, ownership, status changes and operational follow-up.",
     overview:
       "A business workflow system built to replace fragmented follow-up with a single traceable complaint lifecycle.",
     challenge:
@@ -114,7 +114,7 @@ export const projects: Project[] = [
     description:
       "Responsive corporate websites focused on clarity, performance, maintainable content and search-friendly structure.",
     overview:
-      "Responsive company websites that make services and contact details easy to find.",
+      "A collection of business-facing web experiences where strong information hierarchy, responsive behavior and performance matter as much as visual polish.",
     challenge:
       "Marketing sites often become visually heavy and difficult to maintain, which can hurt load time, accessibility and SEO.",
     solution:

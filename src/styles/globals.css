@@ -1,58 +1,33 @@
 @import "./variables.css";
 @import "./reset.css";
-:root {
-  --paper: #faf7ef;
-  --ink: #203431;
-  --soft: #52615c;
-  --line: #d6d6c9;
-  --rust: #ac4121;
-  --wash: #f0ede3;
-  --serif: Georgia, "Times New Roman", serif;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-}
+
 html {
-  scroll-padding-top: 18px;
+  color-scheme: dark;
+  scroll-padding-top: 100px;
 }
+
 body {
-  background: var(--paper);
-  color: var(--ink);
-  font:
-    16px/1.55 "Helvetica Neue",
-    Arial,
-    sans-serif;
-  overflow-x: visible;
-  overflow-wrap: anywhere;
+  min-width: 320px;
+  background: #06080d;
+  color: #f7f9fc;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
+
 button,
-textarea,
-input,
-select {
-  font: inherit;
-  color: inherit;
+a {
+  -webkit-tap-highlight-color: transparent;
 }
-button {
-  background: transparent;
-}
-button:disabled {
-  cursor: default;
-}
-:is(a, button, textarea, input, summary, select):focus-visible {
-  outline: 2px solid var(--rust);
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #7dd3fc;
   outline-offset: 3px;
 }
-a:hover {
-  color: var(--rust);
-}
-svg {
-  vertical-align: middle;
-  flex-shrink: 0;
-}
+
 ::selection {
-  background: #f8c6a2;
-  color: #192d2a;
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  background: rgba(125, 211, 252, 0.25);
+  color: white;
 }

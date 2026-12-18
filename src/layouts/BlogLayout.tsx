@@ -2,6 +2,8 @@
 // import TableOfContents from "../components/TableOfContents";
 
 import ReadingProgress from "../blog/components/ReadingProgress";
+import TableOfContents from "../blog/components/TableOfContents";
+import styles from "../components/Blog/Blog.module.css"
 
 export default function BlogLayout({ children }: any) {
   return (
