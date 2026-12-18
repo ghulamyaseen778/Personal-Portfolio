@@ -1,23 +1,10 @@
-import { lazy, Suspense } from "react";
+import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
+import { oneDark } from "react-syntax-highlighter/dist/esm/styles/prism";
 
-const Highlight = lazy(() => import("./Highlight"));
-
-export default function CodeBlock({
-  language,
-  code,
-}: {
-  language: string;
-  code: string;
-}) {
-  const plain = (
-    <pre>
-      <code>{code}</code>
-    </pre>
-  );
-  if (language === "text") return plain;
+export default function CodeBlock({ language, code }: any) {
   return (
-    <Suspense fallback={plain}>
-      <Highlight language={language} code={code} />
-    </Suspense>
+    <SyntaxHighlighter language={language} style={oneDark}>
+      {code}
+    </SyntaxHighlighter>
   );
 }

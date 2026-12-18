@@ -19,9 +19,7 @@ export default function BlogPage() {
     <>
       <Helmet>
         <html lang="en" />
-        <title>
-          Software Engineering Articles, MongoDB, DevOps & React | {SITE_NAME}
-        </title>
+        <title>Software Engineering Articles, MongoDB, DevOps & React | {SITE_NAME}</title>
         <meta
           name="description"
           content="Practical software engineering articles covering MongoDB backup and recovery, VPS deployment, Nginx load balancing, IPsec, CI/CD, React and production systems."
@@ -30,16 +28,10 @@ export default function BlogPage() {
           name="keywords"
           content="MongoDB backup recovery, mongodump mongorestore, MongoDB restore deleted data, VPS deployment, Nginx load balancer, IPsec VPN, GitHub Actions CI/CD, React engineering"
         />
-        <meta
-          name="robots"
-          content="index, follow, max-image-preview:large, max-snippet:-1"
-        />
+        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
         <link rel="canonical" href={absoluteUrl("/blog")} />
         <meta property="og:type" content="website" />
-        <meta
-          property="og:title"
-          content={`Software Engineering Articles | ${SITE_NAME}`}
-        />
+        <meta property="og:title" content={`Software Engineering Articles | ${SITE_NAME}`} />
         <meta
           property="og:description"
           content="Production-focused engineering guides for MongoDB, DevOps, networking, backend systems and React."
@@ -56,58 +48,43 @@ export default function BlogPage() {
             isPartOf: {
               "@type": "WebSite",
               name: SITE_NAME,
-              url: absoluteUrl("/"),
-            },
+              url: absoluteUrl("/")
+            }
           })}
         </script>
       </Helmet>
 
       <main className={styles.page}>
         <header className={styles.topbar}>
-          <Link to="/" className={styles.back}>
-            <FiArrowLeft /> Portfolio
-          </Link>
-          <Link to="/practice" className={styles.back}>
-            Practice Lab <FiArrowUpRight />
-          </Link>
+          <Link to="/" className={styles.back}><FiArrowLeft /> Portfolio</Link>
+          <Link to="/practice" className={styles.back}>Practice Lab <FiArrowUpRight /></Link>
         </header>
 
         <section className={styles.blogHero}>
-          <span className={styles.subtitle}>Articles</span>
-          <h1>Engineering notes.</h1>
+          <span className={styles.subtitle}>Engineering notes</span>
+          <h1>Articles built from real deployment and development work.</h1>
           <p>
-            Detailed guides for the parts of software engineering that usually
-            become difficult only after an application leaves localhost.
+            Detailed guides for the parts of software engineering that usually become
+            difficult only after an application leaves localhost.
           </p>
         </section>
 
         <div className={styles.categories}>
-          {categories
-            .filter(
-              (category) =>
-                category === "All" ||
-                blogs.some((blog) => blog.category === category),
-            )
-            .map((category) => (
-              <button
-                key={category}
-                aria-pressed={category === selected}
-                type="button"
-                className={selected === category ? styles.active : ""}
-                onClick={() => setSelected(category)}
-              >
-                {category}
-              </button>
-            ))}
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              className={selected === category ? styles.active : ""}
+              onClick={() => setSelected(category)}
+            >
+              {category}
+            </button>
+          ))}
         </div>
 
         <section className={styles.grid}>
           {filtered.map((blog) => (
-            <Link
-              to={"/blog/" + blog.slug}
-              className={styles.card}
-              key={blog.slug}
-            >
+            <Link to={"/blog/" + blog.slug} className={styles.card} key={blog.slug}>
               <div className={styles.cardTop}>
                 <span>{blog.category}</span>
                 <span>{blog.readTime}</span>

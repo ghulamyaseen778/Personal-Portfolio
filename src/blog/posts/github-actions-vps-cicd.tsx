@@ -221,7 +221,7 @@ fi
 
 IMAGE="\${BASH_REMATCH[1]}"
 
-if [[ ! "\${IMAGE}" =~ ^ghcr[.]io/[a-z0-9._/-]+@sha256:[a-f0-9]{64}$ ]]; then
+if [[ ! "\${IMAGE}" =~ ^ghcr\.io/[a-z0-9._/-]+@sha256:[a-f0-9]{64}$ ]]; then
     echo "Invalid image reference."
     exit 1
 fi

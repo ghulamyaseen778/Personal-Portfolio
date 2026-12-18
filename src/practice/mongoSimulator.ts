@@ -19,12 +19,12 @@ export type PlaygroundQuery = {
   limit?: number;
 };
 const isObject = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === "object" && !Array.isArray(v);
-const get = (obj: unknown, path: string): unknown => path.split(".").reduce<unknown>((v, key) => (isObject(v) && Object.hasOwn(v,key) ? v[key] : undefined), obj);
+const get = (obj: unknown, path: string): unknown => path.split(".").reduce<unknown>((v, key) => (isObject(v) ? v[key] : undefined), obj);
 function equal(a: unknown, b: unknown) { return JSON.stringify(a) === JSON.stringify(b); }
 function compare(a: unknown, b: unknown) { if (typeof a === "number" && typeof b === "number") return a - b; return String(a ?? "").localeCompare(String(b ?? "")); }
 function condition(value: unknown, test: unknown): boolean {
   if (!isObject(test) || !Object.keys(test).some(k => k.startsWith("$"))) {
-    return equal(value,test) || (Array.isArray(value) && value.some(v => equal(v, test)));
+    return Array.isArray(value) ? value.some(v => equal(v, test)) : equal(value, test);
   }
   return Object.entries(test).every(([operator, expected]) => {
     switch (operator) {
@@ -73,8 +73,7 @@ function expression(doc: Doc, exp: unknown): unknown {
 }
 function project(doc: Doc, projection: Record<string, unknown>): Doc {
   const included = Object.entries(projection).filter(([k, v]) => k !== "_id" && v !== 0);
-  if (included.length && Object.entries(projection).some(([key,value]) => key!=="_id" && value===0)) throw new Error("Use either inclusion or exclusion in a projection, except for _id.");
-  if (included.length || (projection._id===1 && Object.keys(projection).length===1)) {
+  if (included.length) {
     const result: Doc = {};
     if (projection._id !== 0 && doc._id !== undefined) result._id = doc._id;
     for (const [key, spec] of included) result[key] = spec === 1 ? get(doc, key) : expression(doc, spec);
@@ -149,11 +148,7 @@ function pipeline(rows: Doc[], stages: Record<string, unknown>[]): Doc[] {
 export function executeQuery(query: PlaygroundQuery): Doc[] {
   if (!query || !["users", "orders"].includes(query.collection)) throw new Error("Choose users or orders.");
   if (!isObject(query.filter)) throw new Error("Filter must be a JSON object.");
-  const unsupported = Object.keys(query).find(key => !["collection","filter","pipeline","sort","projection","limit"].includes(key));
-  if (unsupported) throw new Error("Unknown query field: "+unsupported);
-  if (query.sort !== undefined && !isObject(query.sort)) throw new Error("Sort must be a JSON object.");
-  if (query.projection !== undefined && !isObject(query.projection)) throw new Error("Projection must be a JSON object.");
-  if (query.pipeline !== undefined && (!Array.isArray(query.pipeline) || query.pipeline.some(x => !isObject(x)))) throw new Error("Pipeline must be an array of stage objects.");
+  if (query.pipeline && (!Array.isArray(query.pipeline) || query.pipeline.some(x => !isObject(x)))) throw new Error("Pipeline must be an array of stage objects.");
   const source = query.collection === "users" ? sampleUsers : sampleOrders;
   let rows = source.filter(row => matches(row, query.filter));
   if (query.pipeline) rows = pipeline(rows, query.pipeline);
