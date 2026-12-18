@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 330" fill="none" stroke="#243735" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+<title>Karachi — Mazar-e-Quaid, palms and the city at sunset</title>
+<defs>
+ <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4L4 0" stroke-width=".85"/></pattern>
+ <pattern id="windows" width="8" height="9" patternUnits="userSpaceOnUse"><path d="M2 2v3m2-3v3" stroke-width="1"/></pattern>
+ <filter id="ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6"/></filter>
+ <g id="frond" fill="#243735" stroke-width=".6"><path d="M0 0Q24-32 58-3Q49-8 45-7l-8-6 5 7-11-8 5 8-10-8 4 7-10-5 4 5-9-3 2 4-6-1Z"/></g>
+ <g id="palm">
+ <path d="M-3 1Q6-55 0-123Q11-77 4 1Z" fill="url(#hatch)"/>
+ <g transform="translate(0 -121)"><use href="#frond"/><use href="#frond" transform="rotate(33)"/><use href="#frond" transform="rotate(62) scale(.74)"/><use href="#frond" transform="rotate(-32) scale(.8)"/><use href="#frond" transform="scale(-1 1) rotate(16)"/><use href="#frond" transform="scale(-1 1) rotate(54) scale(.84)"/><use href="#frond" transform="scale(-1 1) rotate(-25) scale(.85)"/><use href="#frond" transform="scale(-1 1) rotate(-65) scale(.57)"/></g></g>
+ <path id="bird" d="M0 0q8 1 11 7Q15-1 25-2q-10 3-14 12Q6 2 0 0" fill="#243735" stroke-width=".7"/>
+</defs>
+<circle cx="320" cy="132" r="103" fill="#de693e" stroke="none"/>
+<g filter="url(#ink)">
+<path d="M46 108h78m-22-6h46m179-30h90m-17-6h42m-95 11h34m-241 53h48m-36-6h21M8 189h77m341-25h60" stroke-width="1" />
+<use href="#bird" x="151" y="66"/><use href="#bird" transform="translate(182 49) scale(.72)"/><use href="#bird" transform="translate(134 48) scale(.5)"/><use href="#bird" transform="translate(412 104) scale(.75)"/>
+<path d="M16 266v-28h17v-19h16v-16h19v45h28v-24h25v-49h15v-14h17v39h19v26h167v-28h22v-31h18v-45l19-10v110h15v-34h30v52h14v-37h16v22h18v41Z" fill="#faf7ef"/>
+<path d="M20 262v-20h20v-18h23v34h64v-78h22v26h20v52h195v-85h16v-47l15-9v114h23v-39h21v65h22v-48h9v30h16v27Z" fill="url(#windows)" stroke="none"/>
+<path d="M389 116V92m-247 69v-18m240 10h15m-18 9h19m-22 13h22m-12 5v42"/>
+<g fill="#faf7ef" stroke-width="2">
+<path d="M202 156C198 123 211 99 255 83C293 96 314 121 308 156Z"/>
+<path d="M256 84Q312 116 284 157H307Q317 108 256 84Z" fill="url(#hatch)" stroke="none"/>
+<path d="M255 84V71m-4 8h8M175 148l111-12 52 14 16 116H160Z"/>
+<path d="M286 136l8 130h60l-16-116Z" fill="url(#hatch)"/>
+<path d="M211 266l2-67q2-16 20-26 17 8 19 24l2 69ZM312 266l-4-65q0-16 9-23 11 10 12 26l6 62Z" fill="#243735"/>
+<path fill="none" d="M186 255l8-58q2-24 39-41 33 15 36 40l4 60M189 255l8-58q4-23 36-38 30 14 33 37l4 59" stroke-width="1"/>
+<path d="M216 262v-56q0-18 17-28m81 80-3-55q0-12 6-20" stroke="#faf7ef" stroke-width="1"/>
+<path d="M152 253h212v7h10v7h10v6H140v-7h6v-6h6ZM152 260h212m-218 6h226"/>
+</g>
+<use href="#palm" transform="translate(92 271) rotate(-8) scale(1.08)"/>
+<use href="#palm" transform="translate(110 271) rotate(9) scale(.69)"/>
+<use href="#palm" transform="translate(421 269) rotate(10) scale(.84)"/>
+<use href="#palm" transform="translate(405 269) rotate(-7) scale(.56)"/>
+<path d="M25 272q7-16 17-11 5-17 16-4 16-6 22 7 11-13 16-2 13-3 18 6 6-17 19-10 7-20 24-6l-17 21Zm353-1q-4-19 11-15 7-15 20 5 15-12 24 0 10-19 23-7 12-4 14 9 14-3 20 8Z" fill="#243735"/>
+<path d="M9 273l496-1M35 278h179m57-1h197M142 285l225-3m-299 6h47m264-1h38m-172 3h72m-140 2h35M109 300h170m39-3h53m-151 9h89" />
+</g></svg>
