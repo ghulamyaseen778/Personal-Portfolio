@@ -36,7 +36,7 @@
 }
 
 .subtitle {
-  color: var(--rust);
+  color: var(--accent);
   font-family: var(--mono);
   font-size: 13px;
   letter-spacing: 0.13em;
@@ -45,7 +45,7 @@
 
 .blogHero h1,
 .articleHeader h1 {
-  font-family: var(--serif);
+  font-family: var(--sans);
   letter-spacing: -0.055em;
 }
 
@@ -124,13 +124,13 @@
 }
 
 .cardTop span:first-child {
-  color: var(--rust);
+  color: var(--accent);
 }
 
 .card h2 {
   margin-top: 54px;
   max-width: 520px;
-  font: 600 clamp(1.35rem, 2.4vw, 2rem) var(--serif);
+  font: 600 clamp(1.35rem, 2.4vw, 2rem) var(--sans);
   line-height: 1.35;
   letter-spacing: -0.03em;
 }
@@ -172,7 +172,7 @@
 }
 
 .articleMeta span:first-child {
-  color: var(--rust);
+  color: var(--accent);
 }
 
 .articleHeader h1 {
@@ -221,7 +221,7 @@
 .content h2 {
   margin: 64px 0 18px;
   color: var(--ink);
-  font: 600 clamp(1.55rem, 3vw, 2.25rem) var(--serif);
+  font: 600 clamp(1.55rem, 3vw, 2.25rem) var(--sans);
   line-height: 1.25;
   letter-spacing: -0.03em;
 }
@@ -229,7 +229,7 @@
 .content h3 {
   margin: 42px 0 14px;
   color: var(--ink);
-  font: 600 1.15rem var(--serif);
+  font: 600 1.15rem var(--sans);
 }
 
 .content strong {
@@ -292,14 +292,14 @@
 }
 
 .relatedCard > span {
-  color: var(--rust);
+  color: var(--accent);
   font: 13px var(--mono);
   text-transform: uppercase;
 }
 
 .relatedCard h3 {
   margin-top: 28px;
-  font: 600 16px var(--serif);
+  font: 600 16px var(--sans);
   line-height: 1.45;
 }
 
@@ -320,7 +320,7 @@
 }
 
 .notFound a {
-  color: var(--rust);
+  color: var(--accent);
 }
 
 @media (max-width: 720px) {
@@ -370,7 +370,7 @@
     transform 0.2s;
 }
 .practiceBanner:hover {
-  border-color: var(--rust);
+  border-color: var(--accent);
   transform: translateY(-2px);
 }
 .practiceBanner span {
@@ -388,7 +388,7 @@
   color: var(--soft);
 }
 .practiceBanner > svg {
-  color: var(--rust);
+  color: var(--accent);
   flex-shrink: 0;
   font-size: 22px;
 }
@@ -400,13 +400,13 @@
 
 .page h1,
 .articleHeader h1 {
-  font-family: var(--serif);
-  font-weight: 400;
+  font-family: var(--sans);
+  font-weight: 650;
   letter-spacing: -0.04em;
 }
 .categories .active {
-  color: white;
-  background: var(--ink);
+  color: var(--paper);
+  background: var(--accent);
 }
 .content pre {
   overflow: auto;
@@ -423,5 +423,5 @@
 }
 .card:hover,
 .practiceBanner:hover {
-  border-color: var(--rust);
+  border-color: var(--accent);
 }

@@ -1,0 +1,162 @@
+.editor {
+  min-width: 0;
+  border: 1px solid #343b45;
+  background: #11161d;
+  border-radius: 12px;
+  overflow: hidden;
+  font: 14px var(--mono);
+  color: #d7deea;
+  box-shadow: 0 14px 35px #0002;
+  container-type: inline-size;
+}
+.tabs,
+.console,
+.tabs button,
+.console button,
+.console output,
+.tabs a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.tabs,
+.console {
+  background: #161b23;
+  font-size: 12px;
+}
+.tabs {
+  border-bottom: 1px solid var(--line);
+  gap: 0;
+}
+.tabs button {
+  color: var(--soft);
+  padding: 14px 16px;
+  border-right: 1px solid var(--line);
+  border-top: 2px solid transparent;
+}
+.tabs button[aria-pressed="true"] {
+  background: #11161d;
+  border-top-color: var(--accent);
+  color: var(--ink);
+}
+.tabs button svg {
+  color: #f5d86e;
+  font-size: 15px;
+}
+.tabs button span {
+  color: #f5d86e;
+}
+.tabs a {
+  margin-left: auto;
+  margin-right: 16px;
+  color: var(--soft);
+}
+.tabs a:hover,
+.tabs button:hover {
+  color: var(--accent);
+}
+.source,
+.editor pre {
+  font: clamp(11px, 2.85cqw, 15px)/1.82 var(--mono);
+  height: 20em;
+  padding: 1.8em 0;
+  overflow: auto;
+}
+.editor pre {
+  padding-inline: 2em;
+}
+.source > div {
+  display: flex;
+  white-space: pre;
+}
+.source > div > span {
+  color: #798495;
+  text-align: center;
+  width: 3.7em;
+  flex-shrink: 0;
+  user-select: none;
+}
+.source code {
+  font: inherit;
+}
+.source b,
+.source em,
+.source i,
+.source strong {
+  font: inherit;
+}
+.source b {
+  color: #88beff;
+}
+.source em {
+  color: #c4a5ff;
+}
+.source i {
+  color: #ffb887;
+}
+.source strong,
+.source select,
+.console output svg {
+  color: var(--accent);
+}
+.source select {
+  background: #1a3330;
+  border: 1px solid #376a5d;
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+  line-height: 1.2;
+  max-width: 9em;
+}
+.comment {
+  color: #8996a8;
+}
+.console {
+  padding: 13px 18px;
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+}
+.console output {
+  color: #bdc9d9;
+}
+.console button {
+  color: var(--accent);
+  background: #19352f;
+  border: 1px solid #2c594e;
+  padding: 7px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.console button:hover {
+  background: #244a42;
+}
+.editor button:focus-visible {
+  outline-offset: -3px;
+}
+@container (max-width:420px) {
+  .tabs,
+  .console {
+    font-size: 11px;
+  }
+  .tabs button,
+  .console {
+    padding: 11px 8px;
+  }
+  .tabs a {
+    margin-right: 7px;
+  }
+  .source > div > span {
+    width: 2.4em;
+  }
+  .source {
+    font-size: clamp(10px, 3.48cqw, 13px);
+  }
+  .console button {
+    padding: 6px;
+  }
+  .console button,
+  .console output,
+  .tabs a {
+    gap: 4px;
+  }
+}

@@ -172,3 +172,14 @@ export const demoQueries = [
   { name: "$unwind + $group", query: { collection: "orders", filter: {}, pipeline: [{ $unwind: "$items" }, { $group: { _id: "$items.sku", totalQty: { $sum: "$items.qty" } } }] } },
   { name: "Computed $project", query: { collection: "users", filter: { active: true }, pipeline: [{ $project: { _id: 0, name: 1, annualSalary: { $multiply: ["$salary", 12] } } }] } }
 ] as const;
+
+export function orderSummaryQuery(status: string): PlaygroundQuery {
+  return {
+    collection: "orders",
+    filter: {},
+    pipeline: [
+      { $match: { status } },
+      { $group: { _id: null, count: { $sum: 1 }, total: { $sum: "$total" } } },
+    ],
+  };
+}

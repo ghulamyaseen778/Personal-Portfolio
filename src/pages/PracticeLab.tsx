@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import {
   FiArrowLeft,
@@ -15,6 +15,7 @@ import { blogs } from "../blog";
 import { getLab } from "../practice/labs";
 import {
   demoQueries,
+  orderSummaryQuery,
   executeQuery,
   sampleOrders,
   sampleUsers,
@@ -150,9 +151,15 @@ const scenarios: Record<
 };
 
 function MongoSandbox() {
-  const [source, setSource] = useState(
-    JSON.stringify(demoQueries[0].query, null, 2),
-  );
+  const [params] = useSearchParams();
+  const [source, setSource] = useState(() => {
+    const status = params.get("orders");
+    const query =
+      status === "PAID" || status === "PENDING"
+        ? orderSummaryQuery(status)
+        : demoQueries[0].query;
+    return JSON.stringify(query, null, 2);
+  });
   const [output, setOutput] = useState<object | null>(null);
   const [error, setError] = useState("");
   const run = () => {

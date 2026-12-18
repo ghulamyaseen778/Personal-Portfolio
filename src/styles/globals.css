@@ -1,14 +1,17 @@
 @import "./variables.css";
 @import "./reset.css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 :root {
-  --paper: #faf7ef;
-  --ink: #203431;
-  --soft: #52615c;
-  --line: #d6d6c9;
-  --rust: #ac4121;
-  --wash: #f0ede3;
-  --serif: Georgia, "Times New Roman", serif;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  color-scheme: dark;
+  --paper: #0c1015;
+  --ink: #f3f6fb;
+  --soft: #a3aebf;
+  --line: #29313b;
+  --accent: #65e4bb;
+  --wash: #161c24;
+  --sans: "Geist Variable", Arial, sans-serif;
+  --mono: "Geist Mono Variable", Consolas, monospace;
 }
 html {
   scroll-padding-top: 18px;
@@ -16,10 +19,7 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
-  font:
-    16px/1.55 "Helvetica Neue",
-    Arial,
-    sans-serif;
+  font: 16px/1.55 var(--sans);
   overflow-x: visible;
   overflow-wrap: anywhere;
 }
@@ -37,18 +37,18 @@ button:disabled {
   cursor: default;
 }
 :is(a, button, textarea, input, summary, select):focus-visible {
-  outline: 2px solid var(--rust);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 a:hover {
-  color: var(--rust);
+  color: var(--accent);
 }
 svg {
   vertical-align: middle;
   flex-shrink: 0;
 }
 ::selection {
-  background: #f8c6a2;
+  background: var(--accent);
   color: #192d2a;
 }
 @media (prefers-reduced-motion: reduce) {

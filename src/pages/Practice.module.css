@@ -29,7 +29,7 @@
 .quizTop,
 .card > span:last-child {
   font: 13px/1.5 var(--mono);
-  color: var(--rust);
+  color: var(--accent);
 }
 .kicker {
   text-transform: uppercase;
@@ -37,12 +37,12 @@
 }
 .hero h1,
 .page h2 {
-  font: normal clamp(42px, 6vw, 78px)/1.1 var(--serif);
+  font: 650 clamp(42px, 6vw, 78px)/1.1 var(--sans);
   letter-spacing: -0.045em;
   margin: 10px 0;
 }
 .hero h1 span {
-  color: var(--rust);
+  color: var(--accent);
 }
 .page p {
   color: var(--soft);
@@ -75,14 +75,14 @@
   justify-content: center;
   gap: 8px;
   padding: 12px 18px;
-  background: var(--ink);
-  color: white;
+  background: var(--accent);
+  color: var(--paper);
   border-radius: 5px;
   font-size: 15px;
 }
 .page .primary:enabled:hover,
 .feature .primary:hover {
-  background: var(--rust);
+  background: var(--accent);
 }
 .primary:disabled {
   opacity: 0.55;
@@ -97,9 +97,9 @@
 .page textarea,
 .presets button,
 .choices button {
-  border: 1px solid #babeb3;
+  border: 1px solid #38434f;
   border-radius: 5px;
-  background: #fffdf7;
+  background: #10151b;
   padding: 10px 14px;
   max-width: 100%;
 }
@@ -128,16 +128,16 @@
 .presets {
   justify-content: flex-start;
   margin-top: 18px;
-  color: var(--rust);
+  color: var(--accent);
 }
 .quiz,
 .sandbox {
-  background: #fffcf6;
+  background: #141a22;
   margin-bottom: 32px;
 }
 .quiz progress {
   width: 100%;
-  accent-color: var(--rust);
+  accent-color: var(--accent);
   height: 8px;
   margin: 15px 0;
 }
@@ -159,16 +159,16 @@
 .page button[aria-pressed="true"],
 .choices button:enabled:hover,
 .presets button:hover {
-  background: var(--wash);
-  border-color: var(--ink);
+  background: #203b39;
+  border-color: var(--accent);
 }
 .choices button.right {
-  background: #e3f2e6;
+  background: #15352d;
   border-color: #33754c;
 }
 .choices button.wrong {
-  background: #fce7dd;
-  border-color: var(--rust);
+  background: #422428;
+  border-color: #ff8383;
 }
 .feedback {
   margin-bottom: 18px;
@@ -205,8 +205,8 @@
   overflow: auto;
 }
 .page pre {
-  background: var(--ink);
-  color: var(--paper);
+  background: #090e14;
+  color: var(--ink);
   max-height: 410px;
   border-radius: 5px;
 }
@@ -222,7 +222,7 @@
 }
 .scenarioResult span {
   display: block;
-  color: var(--rust);
+  color: var(--accent);
 }
 @media (max-width: 700px) {
   .card,
@@ -247,6 +247,6 @@
     padding: 30px 0;
   }
   .card > span:last-child {
-    color: var(--rust);
+    color: var(--accent);
   }
 }

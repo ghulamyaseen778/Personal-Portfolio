@@ -6,7 +6,11 @@ import {
   compileQuest,
   mongoQuestLevels,
 } from "../src/practice/mongoQuestLevels.ts";
-import { demoQueries, executeQuery } from "../src/practice/mongoSimulator.ts";
+import {
+  demoQueries,
+  executeQuery,
+  orderSummaryQuery,
+} from "../src/practice/mongoSimulator.ts";
 
 test("Every quiz has a valid answer key and unknown slugs stay unknown", () => {
   assert.equal(getLab("constructor"), undefined);
@@ -56,4 +60,13 @@ test("Presets return data and malformed queries report errors", () => {
     () => executeQuery({ ...query, filter: { age: { $bad: 1 } } }),
     /Unsupported/,
   );
+});
+
+test("Homepage order summaries use the sandbox dataset", () => {
+  assert.deepEqual(executeQuery(orderSummaryQuery("PAID")), [
+    { _id: null, count: 2, total: 1700 },
+  ]);
+  assert.deepEqual(executeQuery(orderSummaryQuery("PENDING")), [
+    { _id: null, count: 1, total: 800 },
+  ]);
 });

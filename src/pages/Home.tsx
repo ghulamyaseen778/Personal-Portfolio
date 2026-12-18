@@ -2,6 +2,10 @@ import { useMemo, useState } from "react";
 
 import {
   FiArrowDownRight,
+  FiTerminal,
+  FiBox,
+  FiGlobe,
+  FiClipboard,
   FiArrowUpRight,
   FiCode,
   FiCpu,
@@ -14,6 +18,14 @@ import {
   FiSmartphone,
   FiX,
 } from "react-icons/fi";
+import OrderDemo from "./OrderDemo";
+import {
+  SiReact,
+  SiNodedotjs,
+  SiTypescript,
+  SiMongodb,
+  SiPython,
+} from "react-icons/si";
 import SEO from "../components/SEO/SEO";
 import { FiLinkedin, FiFacebook, FiInstagram } from "react-icons/fi";
 import { blogs } from "../blog";
@@ -189,7 +201,7 @@ export default function Home() {
             href="#home"
             onClick={() => setOpen(false)}
           >
-            GY<span>.</span>
+            <FiTerminal /> ghulamyaseen<span>.site</span>
           </a>
           <nav id="navigation" aria-label="Primary" data-open={open}>
             {navLinks.map((link) => (
@@ -207,7 +219,7 @@ export default function Home() {
             href="#contact"
             onClick={() => setOpen(false)}
           >
-            Get in touch <FiArrowUpRight />
+            Contact <FiArrowUpRight />
           </a>
           <button
             className={styles.menu}
@@ -223,35 +235,51 @@ export default function Home() {
           <div className={styles.hero}>
             <div>
               <span className={styles.label}>
-                Full stack &amp; mobile developer
+                Pakistan · Open to remote work
               </span>
               <h1>
                 Ghulam Yaseen<span>.</span>
               </h1>
+              <h2>Full Stack &amp; Mobile Developer</h2>
               <p>
-                I build web and mobile apps in Pakistan. My work ranges from
-                keeping stock in sync at checkout to helping people verify
-                documents on their phones.
+                I build retail systems, mobile apps and the APIs behind them. I
+                also write about MongoDB and deploying Node.js services on
+                Linux.
               </p>
               <div className={styles.actions}>
                 <a className={styles.primary} href="#work">
-                  View my work <FiArrowDownRight />
+                  View projects <FiArrowDownRight />
                 </a>
                 <a href={github}>
-                  <FiGithub /> GitHub <FiArrowUpRight />
+                  <FiGithub /> GitHub
                 </a>
               </div>
             </div>
-            <img
-              src="/karachi.svg"
-              width="520"
-              height="330"
-              alt="Ink sketch of Mazar-e-Quaid and the Karachi skyline at sunset"
-            />
+            <OrderDemo />
+          </div>
+          <div className={styles.stack} aria-label="Core technologies">
+            <span>
+              <SiReact color="#65d7fc" /> React
+            </span>
+            <span>
+              <SiTypescript color="#579df0" /> TypeScript
+            </span>
+            <span>
+              <SiNodedotjs color="#80c776" /> Node.js
+            </span>
+            <span>
+              <SiMongodb color="#53c87d" /> MongoDB
+            </span>
+            <span>
+              <FiSmartphone color="#9cb5ff" /> React Native
+            </span>
+            <span>
+              <SiPython color="#f2cb64" /> Python
+            </span>
           </div>
           <section id="work">
             <div className={styles.heading}>
-              <h2>Selected work</h2>
+              <h2>Selected projects</h2>
               <div
                 className={styles.filters}
                 role="group"
@@ -268,21 +296,41 @@ export default function Home() {
                 ))}
               </div>
             </div>
-            {work.map((p) => (
-              <a
-                key={p.slug}
-                className={styles.row}
-                href={"/projects/" + p.slug}
-              >
-                <small>{String(p.id).padStart(2, "0")}</small>
-                <div>
-                  <h3>{p.title}</h3>
-                  <p>{p.description}</p>
-                </div>
-                <small>{p.tech.slice(0, 3).join(" · ")}</small>
-                <FiArrowUpRight />
-              </a>
-            ))}
+            <div className={styles.projects}>
+              {work.map((p) => {
+                const Icon = {
+                  products: FiBox,
+                  "mobile-apps": FiSmartphone,
+                  websites: FiGlobe,
+                }[p.category];
+                return (
+                  <a
+                    key={p.slug}
+                    className={styles.project}
+                    href={"/projects/" + p.slug}
+                  >
+                    <div className={styles.projectTop}>
+                      <span>
+                        {p.slug === "apparel-complaint-system" ? (
+                          <FiClipboard />
+                        ) : (
+                          <Icon />
+                        )}
+                      </span>
+                      <small>{p.year}</small>
+                      <FiArrowUpRight />
+                    </div>
+                    <h3>{p.title}</h3>
+                    <p>{p.description}</p>
+                    <div className={styles.tags}>
+                      {p.tech.slice(0, 4).map((t) => (
+                        <small key={t}>{t}</small>
+                      ))}
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
           </section>
           <section className={styles.split} id="about">
             <h2>About me</h2>
