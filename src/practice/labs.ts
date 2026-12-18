@@ -73,5 +73,5 @@ export const labModules: Record<string, { title: string; summary: string; challe
 };
 
 export function getLab(slug: string) {
-  return labModules[slug];
+  return Object.hasOwn(labModules, slug) ? labModules[slug] : undefined;
 }

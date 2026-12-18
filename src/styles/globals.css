@@ -1,33 +1,58 @@
 @import "./variables.css";
 @import "./reset.css";
-
-html {
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+:root {
   color-scheme: dark;
-  scroll-padding-top: 100px;
+  --paper: #0c1015;
+  --ink: #f3f6fb;
+  --soft: #a3aebf;
+  --line: #29313b;
+  --accent: #65e4bb;
+  --wash: #161c24;
+  --sans: "Geist Variable", Arial, sans-serif;
+  --mono: "Geist Mono Variable", Consolas, monospace;
 }
-
+html {
+  scroll-padding-top: 18px;
+}
 body {
-  min-width: 320px;
-  background: #06080d;
-  color: #f7f9fc;
-  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 var(--sans);
+  overflow-x: visible;
+  overflow-wrap: anywhere;
 }
-
 button,
-a {
-  -webkit-tap-highlight-color: transparent;
+textarea,
+input,
+select {
+  font: inherit;
+  color: inherit;
 }
-
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid #7dd3fc;
+button {
+  background: transparent;
+}
+button:disabled {
+  cursor: default;
+}
+:is(a, button, textarea, input, summary, select):focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
-
+a:hover {
+  color: var(--accent);
+}
+svg {
+  vertical-align: middle;
+  flex-shrink: 0;
+}
 ::selection {
-  background: rgba(125, 211, 252, 0.25);
-  color: white;
+  background: var(--accent);
+  color: #192d2a;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

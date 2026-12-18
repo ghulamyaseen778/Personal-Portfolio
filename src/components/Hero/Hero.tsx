@@ -2,7 +2,6 @@ import styles from "./Hero.module.css";
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import {
-  FiDownload,
   FiGithub,
   FiArrowRight
 } from "react-icons/fi";
