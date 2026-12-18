@@ -15,7 +15,7 @@ export default function ProjectModal({ project, onClose }: any) {
       document.removeEventListener("keydown", closeOnEsc);
       document.body.style.overflow = "auto";
     };
-  }, []);
+  }, [onClose]);
 
   return (
     <motion.div
