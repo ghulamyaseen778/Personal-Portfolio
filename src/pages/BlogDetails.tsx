@@ -166,7 +166,7 @@ export default function BlogDetail() {
 
           {getLab(blog.slug) && (
             <Link className={styles.practiceBanner} to={blog.slug === "mongodb-queries-operators-aggregation-guide" ? "/practice/mongodb-quest" : "/practice/" + blog.slug}>
-              <span><strong>{blog.slug === "mongodb-queries-operators-aggregation-guide" ? "Play MongoDB Query Quest · 12 levels" : "Learn by doing · Practice Lab"}</strong><small>{blog.slug === "mongodb-queries-operators-aggregation-guide" ? "Build real queries, earn XP, unlock levels and understand every operator." : getLab(blog.slug)?.challenges.length + " guided challenges with instant feedback."}</small></span>
+              <span><strong>{blog.slug === "mongodb-queries-operators-aggregation-guide" ? "Play MongoDB Query Quest · 12 levels" : "Learn by doing · Practice Lab"}</strong><small>{blog.slug === "mongodb-queries-operators-aggregation-guide" ? "Build real queries, earn XP, unlock levels and understand every operator." : blog.slug === "ipsec-route-repair" ? "Build a network, break a route and test your repair." : getLab(blog.slug)?.challenges.length + " guided challenges with instant feedback."}</small></span>
               <FiArrowUpRight />
             </Link>
           )}

@@ -1,3 +1,4 @@
+import RoutingLab from "./RoutingLab";
 import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -570,6 +571,7 @@ export default function PracticeLab() {
             <h1>{lab.title}</h1>
             <p>{lab.summary}</p>
             <div className={styles.subLinks}>
+              {slug === "ipsec-route-repair" && <a href="#quiz">Skip to quiz ↓</a>}
               {slug === mongo && (
                 <Link to="/practice/mongodb-quest">
                   Query Quest <FiArrowUpRight />
@@ -582,6 +584,7 @@ export default function PracticeLab() {
               )}
             </div>
           </section>
+          {slug === "ipsec-route-repair" && <RoutingLab />}
           <Quiz key={slug} slug={slug} />
           {slug === mongo ? (
             <MongoSandbox />
