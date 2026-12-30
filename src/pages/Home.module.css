@@ -9,7 +9,6 @@
 .contact,
 .heading,
 .filters,
-.social,
 .shell footer {
   display: flex;
   align-items: center;
@@ -120,8 +119,7 @@
   font-size: clamp(16px, 1.3vw, 18px);
   line-height: 1.65;
 }
-.actions,
-.social {
+.actions {
   margin-top: 29px;
   gap: 12px;
   flex-wrap: wrap;
@@ -282,9 +280,6 @@
   max-width: unset;
   margin-bottom: 16px;
 }
-.social {
-  font-size: 21px;
-}
 .split article + article {
   border-top: 1px solid var(--line);
   margin-top: 22px;
@@ -319,6 +314,7 @@
   margin-bottom: 24px;
 }
 .shell footer {
+  flex-wrap: wrap;
   padding: 24px 0;
   font-size: 14px;
 }

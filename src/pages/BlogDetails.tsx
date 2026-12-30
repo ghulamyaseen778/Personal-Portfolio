@@ -1,3 +1,4 @@
+import SocialLinks from "../components/SocialLinks";
 import { Helmet } from "react-helmet-async";
 import { Link, useParams } from "react-router-dom";
 import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi";
@@ -190,6 +191,7 @@ export default function BlogDetail() {
               ))}
             </div>
           </section>
+          <SocialLinks standalone />
         </article>
       </main>
     </>

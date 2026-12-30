@@ -1,3 +1,4 @@
+import SocialLinks from "../components/SocialLinks";
 import { useMemo, useState } from "react";
 
 import {
@@ -27,7 +28,6 @@ import {
   SiPython,
 } from "react-icons/si";
 import SEO from "../components/SEO/SEO";
-import { FiLinkedin, FiFacebook, FiInstagram } from "react-icons/fi";
 import { blogs } from "../blog";
 import { projects } from "../data/projects";
 import { certificates } from "../data/certificates";
@@ -346,44 +346,7 @@ export default function Home() {
                 invoice goes through? That question shapes the database update,
                 the API response and the message at checkout.
               </p>
-              <div className={styles.social}>
-                <a
-                  href="https://www.linkedin.com/in/gyaseen/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                  title="LinkedIn"
-                >
-                  <FiLinkedin />
-                </a>
-                <a
-                  href="https://www.facebook.com/muhammad.yaseenattari.96"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                  title="Facebook"
-                >
-                  <FiFacebook />
-                </a>
-                <a
-                  href="https://www.instagram.com/ghulamyaseen7043/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  title="Instagram"
-                >
-                  <FiInstagram />
-                </a>
-                <a
-                  href="https://github.com/ghulamyaseen778"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub"
-                  title="GitHub"
-                >
-                  <FiGithub />
-                </a>
-              </div>
+              <SocialLinks />
             </div>
           </section>
           <section id="experience" className={styles.split}>
@@ -501,6 +464,7 @@ export default function Home() {
         </main>
         <footer>
           <span>© {new Date().getFullYear()} Muhammad Ghulam Yaseen</span>
+          <SocialLinks />
           <a href="#home">Back to top ↑</a>
         </footer>
       </div>
