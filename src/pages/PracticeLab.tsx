@@ -1,3 +1,4 @@
+import SocialLinks from "../components/SocialLinks";
 import RoutingLab from "./RoutingLab";
 import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
@@ -595,6 +596,7 @@ export default function PracticeLab() {
       ) : (
         <Catalog />
       )}
+      <SocialLinks standalone />
     </main>
   );
 }
