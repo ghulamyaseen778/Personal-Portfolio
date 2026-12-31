@@ -1,3 +1,4 @@
+import { quizOrder } from "../practice/routingQuiz";
 import SocialLinks from "../components/SocialLinks";
 import RoutingLab from "./RoutingLab";
 import { useState } from "react";
@@ -305,29 +306,43 @@ function ScenarioSandbox({ slug }: { slug: string }) {
 
 const mongo = "mongodb-queries-operators-aggregation-guide";
 const modules = blogs.filter((b) => getLab(b.slug));
-const storageKey = (slug: string) => "portfolio-quiz-v1:" + slug;
+const routingSlug = "ipsec-route-repair";
+const storageKey = (slug: string) =>
+  (slug === routingSlug ? "portfolio-quiz-v2:" : "portfolio-quiz-v1:") + slug;
 
-function readAnswers(slug: string): number[] {
+function newAttempt() {
+  return {
+    seed: Math.floor(Math.random() * 4294967296),
+    answers: [] as number[],
+  };
+}
+
+function readAttempt(slug: string) {
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey(slug)) || "[]");
+    const data = JSON.parse(localStorage.getItem(storageKey(slug)) || "null");
+    const attempt = slug === routingSlug ? data : { seed: 0, answers: data };
     const questions = getLab(slug)!.challenges;
     if (
-      Array.isArray(saved) &&
-      saved.every(
-        (value, i) =>
-          Number.isInteger(value) && questions[i]?.options[value] !== undefined,
+      attempt &&
+      Number.isInteger(attempt.seed) &&
+      Array.isArray(attempt.answers) &&
+      attempt.answers.every(
+        (a: number, i: number) =>
+          Number.isInteger(a) && questions[i]?.options[a] !== undefined,
       )
     )
-      return saved;
+      return attempt as ReturnType<typeof newAttempt>;
   } catch {
     /* Storage is optional. */
   }
-  return [];
+  return newAttempt();
 }
 
 function Quiz({ slug }: { slug: string }) {
-  const questions = getLab(slug)!.challenges;
-  const [answers, setAnswers] = useState(() => readAnswers(slug));
+  const [attempt, setAttempt] = useState(() => readAttempt(slug));
+  const { answers, seed } = attempt;
+  const random = slug === routingSlug;
+  const questions = random ? quizOrder(seed) : getLab(slug)!.challenges;
   const [selected, setSelected] = useState<number>();
   const [index, setIndex] = useState(() =>
     Math.min(answers.length, questions.length - 1),
@@ -338,10 +353,14 @@ function Quiz({ slug }: { slug: string }) {
     (value, i) => value === questions[i].answer,
   ).length;
   const complete = answers.length === questions.length;
-  function save(next: number[]) {
-    setAnswers(next);
+  function save(next: number[], nextSeed = seed) {
+    const updated = { answers: next, seed: nextSeed };
+    setAttempt(updated);
     try {
-      localStorage.setItem(storageKey(slug), JSON.stringify(next));
+      localStorage.setItem(
+        storageKey(slug),
+        JSON.stringify(random ? updated : next),
+      );
     } catch {
       /* Continue in memory. */
     }
@@ -352,14 +371,16 @@ function Quiz({ slug }: { slug: string }) {
     document.getElementById("quiz")?.focus();
   }
   function reset() {
-    save([]);
+    save([], newAttempt().seed);
     go(0);
   }
   return (
     <section id="quiz" tabIndex={-1} className={styles.quiz}>
       <div className={styles.quizTop}>
         <span>
-          {challenge.difficulty} · {challenge.topic}
+          {random
+            ? "IPsec quiz · Shuffled"
+            : challenge.difficulty + " · " + challenge.topic}
         </span>
         <span>
           Question {index + 1} / {questions.length}
@@ -407,7 +428,7 @@ function Quiz({ slug }: { slug: string }) {
                   "."}
             </strong>{" "}
             {challenge.rationale}
-            <p>{challenge.explanation}</p>
+            {challenge.explanation && <p>{challenge.explanation}</p>}
             {complete && (
               <p>
                 Quiz complete. You scored {correct} out of {questions.length}.
@@ -419,7 +440,7 @@ function Quiz({ slug }: { slug: string }) {
       <div className={styles.controls}>
         {!complete && (
           <button onClick={reset}>
-            <FiRefreshCcw /> Reset
+            <FiRefreshCcw /> {random ? "Shuffle & restart" : "Reset"}
           </button>
         )}
         <span>
@@ -435,7 +456,7 @@ function Quiz({ slug }: { slug: string }) {
           </button>
         ) : complete ? (
           <button className={styles.primary} onClick={reset}>
-            Try again
+            {random ? "Shuffle & try again" : "Try again"}
           </button>
         ) : (
           <button className={styles.primary} onClick={() => go(index + 1)}>
@@ -512,7 +533,7 @@ function Catalog() {
       )}
       {filtered.map(({ slug, category }) => {
         const lab = getLab(slug)!;
-        const count = readAnswers(slug).length;
+        const count = readAttempt(slug).answers.length;
         return (
           <Link className={styles.card} key={slug} to={"/practice/" + slug}>
             <span className={styles.kicker}>{category}</span>
@@ -540,7 +561,13 @@ export default function PracticeLab() {
   const lab = slug ? getLab(slug) : undefined;
   if (slug && !lab) return <NotFound />;
   return (
-    <main className={slug === "ipsec-route-repair" ? styles.page + " " + styles.network : styles.page}>
+    <main
+      className={
+        slug === "ipsec-route-repair"
+          ? styles.page + " " + styles.network
+          : styles.page
+      }
+    >
       <Helmet>
         <title>
           {lab ? lab.title : "Practice Lab"} | {SITE_NAME}
@@ -572,7 +599,9 @@ export default function PracticeLab() {
             <h1>{lab.title}</h1>
             <p>{lab.summary}</p>
             <div className={styles.subLinks}>
-              {slug === "ipsec-route-repair" && <a href="#quiz">Skip to quiz ↓</a>}
+              {slug === "ipsec-route-repair" && (
+                <a href="#quiz">Take the 60-question quiz ↓</a>
+              )}
               {slug === mongo && (
                 <Link to="/practice/mongodb-quest">
                   Query Quest <FiArrowUpRight />
