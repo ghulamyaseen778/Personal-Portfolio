@@ -1,3 +1,6 @@
+.page.network { width: min(1160px, 94%); }
+.network .lesson { max-width: none; }
+.network .hero { padding: 24px 0; }
 .page {
   width: min(960px, 90%);
   margin: auto;
@@ -195,7 +198,7 @@
   min-width: 0;
 }
 .page textarea,
-.page pre {
+.page pre:not(.network pre) {
   display: block;
   width: 100%;
   font: 14px/1.55 var(--mono);
@@ -204,7 +207,7 @@
   margin: 8px 0 14px;
   overflow: auto;
 }
-.page pre {
+.page pre:not(.network pre) {
   background: #090e14;
   color: var(--ink);
   max-height: 410px;
