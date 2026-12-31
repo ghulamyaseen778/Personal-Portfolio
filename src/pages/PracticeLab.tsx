@@ -540,7 +540,7 @@ export default function PracticeLab() {
   const lab = slug ? getLab(slug) : undefined;
   if (slug && !lab) return <NotFound />;
   return (
-    <main className={styles.page}>
+    <main className={slug === "ipsec-route-repair" ? styles.page + " " + styles.network : styles.page}>
       <Helmet>
         <title>
           {lab ? lab.title : "Practice Lab"} | {SITE_NAME}

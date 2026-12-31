@@ -13,7 +13,7 @@ export type Challenge = {
 export const labModules: Record<string, { title: string; summary: string; challenges: Challenge[] }> = {
   "ipsec-route-repair": {
     title: "IPsec Routing Lab",
-    summary: "Build a load balancer, connect servers and test what happens when a route breaks.",
+    summary: "Connect servers, share a database and repair IPsec routes from either end of a tunnel.",
     challenges: [
       { id: "return", title: "One-way traffic", explanation: "Each host makes its own routing decision.", question: "A request reaches the peer. Its reply selects the default gateway. Which route needs attention?", options: ["The sender’s default route", "The peer’s route back to the sender", "The public VPN gateway"], answer: 1, rationale: "Check the peer’s lookup for the original source address.", topic: "Return path", difficulty: "Beginner" },
       { id: "port", title: "Ping succeeds", explanation: "A TCP service can fail independently of ICMP.", question: "Ping works but a TCP connection is refused. What should you inspect first?", options: ["Listening sockets and reject rules", "VPN keys", "The default route"], answer: 0, rationale: "A closed port or an explicit reject can produce a refusal.", topic: "TCP", difficulty: "Intermediate" },
