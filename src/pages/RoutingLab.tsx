@@ -1,3 +1,4 @@
+import { levels, scenario, checkLevel } from "../practice/routingLevels";
 import { useState, useRef } from "react";
 import {
   FiServer,
@@ -403,7 +404,25 @@ const notes: Record<Group, string> = {
     "Lab commands only. Save snapshots this host’s devices and routes. Reboot restores them and disconnects its tunnels. Initiate each tunnel again.",
 };
 type Entry = { name: string; cmd: string; result: string };
+const progressKey = "ipsec-levels-v1";
+function readProgress(): number[] {
+  try {
+    const ids = JSON.parse(localStorage.getItem(progressKey) || "[]");
+    if (Array.isArray(ids))
+      return levels.flatMap((_, i) => (ids.includes(i) ? [i] : []));
+  } catch {
+    /* Session-only progress. */
+  }
+  return [];
+}
+
 export default function RoutingLab() {
+  const [active, setActive] = useState<number | null>(null);
+  const [done, mark] = useState(readProgress);
+  const [feedback, report] = useState<string[] | null>(null);
+  const [expanded, expand] = useState(true);
+  const free = useRef<Network | null>(null);
+  const level = active === null ? null : levels[active];
   const [net, set] = useState(restore);
   const [name, select] = useState(net.hosts[0]?.name || "");
   const [link, pick] = useState("");
@@ -441,6 +460,8 @@ export default function RoutingLab() {
   function store(next: Network) {
     set(next);
     show("");
+    report(null);
+    if (level) return;
     try {
       localStorage.setItem(storage, JSON.stringify(next));
       persist(true);
@@ -460,10 +481,56 @@ export default function RoutingLab() {
     choose(who, id);
     write([]);
   }
+  function switchLab(i: number | null) {
+    if (active === null) free.current = net;
+    const entry = i === null ? null : levels[i];
+    const next = entry ? scenario(entry) : free.current || restore();
+    const target = entry ? next.links[entry.faults[0][0]] : null;
+    setActive(i);
+    set(next);
+    choose(target?.a.host || next.hosts[0]?.name || "", target?.name);
+    write([]);
+    show("");
+    report(null);
+    toggle(false);
+    tab("Inspect");
+    expand(i === null);
+  }
+  function grade() {
+    if (!level || active === null) return;
+    const errors = checkLevel(level, net);
+    report(errors);
+    if (errors.length || done.includes(active)) return;
+    const completed = [...done, active];
+    mark(completed);
+    try {
+      localStorage.setItem(progressKey, JSON.stringify(completed));
+    } catch {
+      persist(false);
+    }
+  }
   function reset(blank: boolean) {
-    if (!window.confirm("Replace your saved lab network?")) return;
+    if (
+      !window.confirm(
+        "Replace your free-build network? Your completed levels will be kept.",
+      )
+    )
+      return;
     const next = blank ? empty() : demo();
-    save(next, next.hosts[0]?.name || "");
+    setActive(null);
+    free.current = null;
+    set(next);
+    choose(next.hosts[0]?.name || "");
+    write([]);
+    show("");
+    report(null);
+    try {
+      localStorage.setItem(storage, JSON.stringify(next));
+      persist(true);
+    } catch {
+      persist(false);
+    }
+    expand(false);
     toggle(false);
     tab("Inspect");
     if (blank) openForm({ kind: "server" });
@@ -534,9 +601,17 @@ export default function RoutingLab() {
     <section className={s.lab} id="sandbox">
       <div className={s.toolbar}>
         <span>
-          <b>Simulator</b> · {saved ? "Saved in this browser" : "Session only"}
+          <b>{level ? "Practice level" : "Free build"}</b> ·{" "}
+          {level
+            ? "Your free build is kept separately"
+            : saved
+              ? "Saved in this browser"
+              : "Session only"}
         </span>
         <div className={s.row}>
+          {level && (
+            <button onClick={() => switchLab(null)}>Back to free build</button>
+          )}
           <button onClick={() => reset(true)}>Start blank</button>
           <button onClick={() => reset(false)}>Reset example</button>
         </div>
@@ -545,6 +620,68 @@ export default function RoutingLab() {
         This browser simulates a subset of Linux and strongSwan. Use fictional
         addresses. No commands reach real servers.
       </p>
+      <section className={s.levels} aria-label="Practice levels">
+        <div className={s.toolbar}>
+          <h3>
+            Practice levels{" "}
+            <span className={s.good}>
+              {done.length} / {levels.length} solved
+            </span>
+          </h3>
+          <button aria-expanded={expanded} onClick={() => expand(!expanded)}>
+            {expanded ? "Hide levels" : "Choose any level"}
+          </button>
+        </div>
+        {expanded && (
+          <>
+            <p>
+              All levels are open. Select one to load a fresh scenario.
+              Switching levels resets the exercise and keeps your free build.
+            </p>
+            <div className={s.levelGrid}>
+              {levels.map((item, i) => (
+                <button
+                  key={item.title}
+                  aria-pressed={i === active}
+                  onClick={() => switchLab(i)}
+                >
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  {item.title}
+                  {done.includes(i) && <span aria-label="Solved">✓</span>}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        {level && active !== null && (
+          <div className={s.mission}>
+            <div aria-live="polite">
+              <strong>
+                Level {active + 1} · {level.title}
+              </strong>
+              <p>{level.goal}</p>
+            </div>
+            <div className={s.row}>
+              <button className={s.primary} onClick={grade}>
+                Check repair
+              </button>
+              <button onClick={() => switchLab(active)}>Restart level</button>
+              {active < levels.length - 1 && (
+                <button onClick={() => switchLab(active + 1)}>
+                  Next level <FiArrowRight />
+                </button>
+              )}
+            </div>
+            {feedback && (
+              <div role="status" className={feedback.length ? s.warn : s.good}>
+                {feedback.length
+                  ? feedback.map((msg) => <div key={msg}>{msg}</div>)
+                  : "Solved! All required connections passed."}
+              </div>
+            )}
+          </div>
+        )}
+      </section>
       <details className={s.intro}>
         <summary>How to practice · local and remote IPs</summary>
         <ol>

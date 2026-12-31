@@ -363,3 +363,60 @@
     font-size: 16px;
   }
 }
+.levels {
+  margin: 18px 0;
+  display: grid;
+  gap: 12px;
+  border: 1px solid var(--line);
+  background: var(--wash);
+  border-radius: 10px;
+  padding: 16px;
+}
+.levels h3 span {
+  margin-left: 10px;
+}
+.lab .levels p {
+  max-width: none;
+}
+.levelGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.lab .levelGrid button {
+  justify-content: start;
+  min-height: 44px;
+}
+.levelGrid button span {
+  font: 13px var(--mono);
+  color: var(--accent);
+}
+.levelGrid button span[aria-label] {
+  margin-left: auto;
+}
+.mission {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: grid;
+  gap: 12px;
+}
+.mission strong {
+  font-size: 18px;
+}
+.lab .mission p {
+  font-size: 15px;
+  margin-top: 4px;
+}
+@media (max-width: 800px) {
+  .levelGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .levelGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .levels {
+    padding: 12px;
+  }
+}

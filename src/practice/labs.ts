@@ -1,3 +1,4 @@
+import { routingQuiz } from "./routingQuiz.ts";
 export type Challenge = {
   id: string;
   title: string;
@@ -13,12 +14,8 @@ export type Challenge = {
 export const labModules: Record<string, { title: string; summary: string; challenges: Challenge[] }> = {
   "ipsec-route-repair": {
     title: "IPsec Routing Lab",
-    summary: "Connect servers, share a database and repair IPsec routes from either end of a tunnel.",
-    challenges: [
-      { id: "return", title: "One-way traffic", explanation: "Each host makes its own routing decision.", question: "A request reaches the peer. Its reply selects the default gateway. Which route needs attention?", options: ["The sender’s default route", "The peer’s route back to the sender", "The public VPN gateway"], answer: 1, rationale: "Check the peer’s lookup for the original source address.", topic: "Return path", difficulty: "Beginner" },
-      { id: "port", title: "Ping succeeds", explanation: "A TCP service can fail independently of ICMP.", question: "Ping works but a TCP connection is refused. What should you inspect first?", options: ["Listening sockets and reject rules", "VPN keys", "The default route"], answer: 0, rationale: "A closed port or an explicit reject can produce a refusal.", topic: "TCP", difficulty: "Intermediate" },
-      { id: "reboot", title: "After a reboot", explanation: "Runtime routes can disappear when their device is recreated.", question: "A manual route fixed the issue until reboot. Where should the repair live?", options: ["In the browser", "In a proxy timeout", "In the configuration that manages the link"], answer: 2, rationale: "Install the route after the device and address exist.", topic: "Persistence", difficulty: "Intermediate" }
-    ]
+    summary: "Try 15 unlocked levels, build your own network or take a shuffled 60-question quiz.",
+    challenges: routingQuiz
   },
   "mongodb-queries-operators-aggregation-guide": {
     title: "MongoDB Operator Arena",
